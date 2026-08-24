@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3-Phase Energy Monitor</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <div>
+        <div class="eyebrow">SMART ENERGY MONITOR</div>
+        <h1>3-Phase Energy Monitor</h1>
+        <p>Device <span id="deviceId">pumpDevice999</span></p>
+      </div>
+      <div class="status-wrap">
+        <span id="deviceDot" class="dot offline"></span>
+        <span id="deviceStatus">OFFLINE</span>
+      </div>
+    </header>
+
+    <main>
+      <section class="hero-grid">
+        <div class="hero-card pump">
+          <div class="card-label">PUMP STATUS</div>
+          <div id="pumpState" class="big-state">STOPPED</div>
+          <div class="muted">Live operating state</div>
+        </div>
+        <div class="hero-card">
+          <div class="card-label">TOTAL POWER</div>
+          <div><span id="totalPower">0.00</span> <span class="unit">W</span></div>
+          <div class="muted">Real power</div>
+        </div>
+        <div class="hero-card">
+          <div class="card-label">ENERGY</div>
+          <div><span id="energy">0.00</span> <span class="unit">Wh</span></div>
+          <div class="muted">Accumulated</div>
+        </div>
+        <div class="hero-card">
+          <div class="card-label">GSM SIGNAL</div>
+          <div><span id="signal">--</span> <span class="unit">dBm</span></div>
+          <div class="muted">A7670C signal</div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Voltage</h2>
+            <span>Phase RMS voltage</span>
+          </div>
+          <span class="badge">V</span>
+        </div>
+        <div class="phase-grid">
+          <div class="phase-card"><span>R PHASE</span><strong id="vR">0.00</strong><small>V</small></div>
+          <div class="phase-card"><span>Y PHASE</span><strong id="vY">0.00</strong><small>V</small></div>
+          <div class="phase-card"><span>B PHASE</span><strong id="vB">0.00</strong><small>V</small></div>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="section-head">
+          <div>
+            <h2>Current</h2>
+            <span>Phase RMS current</span>
+          </div>
+          <span class="badge">A</span>
+        </div>
+        <div class="phase-grid">
+          <div class="phase-card"><span>R PHASE</span><strong id="iR">0.00</strong><small>A</small></div>
+          <div class="phase-card"><span>Y PHASE</span><strong id="iY">0.00</strong><small>A</small></div>
+          <div class="phase-card"><span>B PHASE</span><strong id="iB">0.00</strong><small>A</small></div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <div class="section-head"><div><h2>Power</h2><span>Per-phase power</span></div><span class="badge">W</span></div>
+          <div class="table">
+            <div><span>R Phase</span><strong id="pR">0.00 W</strong></div>
+            <div><span>Y Phase</span><strong id="pY">0.00 W</strong></div>
+            <div><span>B Phase</span><strong id="pB">0.00 W</strong></div>
+          </div>
+        </div>
+        <div class="panel">
+          <div class="section-head"><div><h2>Power Factor</h2><span>Per-phase PF</span></div><span class="badge">PF</span></div>
+          <div class="table">
+            <div><span>R Phase</span><strong id="pfR">N/A</strong></div>
+            <div><span>Y Phase</span><strong id="pfY">N/A</strong></div>
+            <div><span>B Phase</span><strong id="pfB">N/A</strong></div>
+          </div>
+          <div id="pfNote" class="note">Real-power PF is currently not validated.</div>
+        </div>
+      </section>
+
+      <section class="panel system-panel">
+        <div class="section-head"><div><h2>System</h2><span>Communication and diagnostics</span></div></div>
+        <div class="system-grid">
+          <div><span>GSM / LTE</span><strong id="gsm">OFFLINE</strong></div>
+          <div><span>DEVICE MQTT</span><strong id="deviceMqtt">OFFLINE</strong></div>
+          <div><span>BROKER MQTT</span><strong id="mqtt">DISCONNECTED</strong></div>
+          <div><span>Battery monitor</span><strong id="battery">DISABLED</strong></div>
+          <div><span>Last update</span><strong id="lastUpdate">--</strong></div>
+        </div>
+      </section>
+
+      <section id="alertPanel" class="alert hidden">
+        <span class="alert-title">ALERT</span>
+        <span id="alertText">No alert</span>
+      </section>
+    </main>
+
+    <footer>
+      <span>MQTT topic: <code>Device999/pumpDevice999</code></span>
+      <span>Dashboard ready for live MQTT data</span>
+    </footer>
+  </div>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
