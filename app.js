@@ -6,7 +6,7 @@
 const MQTT_URL = "wss://broker.emqx.io:8084/mqtt";
 const DATA_TOPIC = "Device999/pumpDevice999";
 const STATUS_TOPIC = "Device999/pumpDevice999/status";
-const OFFLINE_TIMEOUT_MS = 15000;
+const OFFLINE_TIMEOUT_MS = 30000;
 
 let client = null;
 let lastDataAt = 0;
