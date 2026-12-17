@@ -161,11 +161,11 @@ function connect() {
   });
 }
 
-// If no sensor packet arrives for 15 seconds, don't leave stale values
+// If no sensor packet arrives for OFFLINE_TIMEOUT_MS, don't leave stale values
 // displayed as ONLINE. LWT also handles unexpected MQTT disconnects.
 setInterval(() => {
   if (lastDataAt && Date.now() - lastDataAt > OFFLINE_TIMEOUT_MS) {
-    setOffline("No device data for 15 seconds");
+    setOffline(`No device data for ${OFFLINE_TIMEOUT_MS / 1000} seconds`);
   }
 }, 1000);
 
