@@ -65,3 +65,7 @@ To point it at another device, change `MQTT_URL`, `DATA_TOPIC` and `STATUS_TOPIC
 
 - [ZMPT101B-to-ESP32-connection](https://github.com/erpawan-tech/ZMPT101B-to-ESP32-connection): voltage sensor to ESP32 ADC protection circuit
 - Earlier dashboard versions: [v1](https://github.com/erpawan-tech/energy-monitor-dashboard), [v2](https://github.com/erpawan-tech/energy-monitor-dashboardv2), [v3](https://github.com/erpawan-tech/energy-monitor-dashboardv3)
+
+## License
+
+[MIT](LICENSE) (c) 2026 Pawan Singh.
